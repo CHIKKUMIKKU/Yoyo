@@ -13,8 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: unzip -o FastDownloader-Android-Repo.zip -d project
+
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -39,4 +42,3 @@ jobs:
         with:
           name: FastDownloader-APKs
           path: "**/app/build/outputs/apk/debug/*.apk"
-          
