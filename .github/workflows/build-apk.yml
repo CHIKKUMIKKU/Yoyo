@@ -33,11 +33,11 @@ jobs:
           find . -path "*/build/outputs/apk/debug/*.apk" -exec cp {} release-apks/ \;
       - uses: actions/upload-artifact@v4
         with:
-          name: FastDownloader-APKs
+          name: Sangly-APKs
           path: release-apks/*.apk
           compression-level: 0
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: FastDownloader Build #${{ github.run_number }}
+          name: Sangly Build #${{ github.run_number }}
           files: release-apks/*.apk
