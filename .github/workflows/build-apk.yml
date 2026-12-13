@@ -1,9 +1,11 @@
 name: Build Android Debug APK
-
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -21,7 +23,8 @@ jobs:
           gradle-version: '8.4'
       - name: Build Debug APK
         run: cd project && gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: FastDownloader-APKs
-          path: project/app/build/outputs/apk/debug/*.apk
+          tag_name: apk-v${{ github.run_number }}
+          name: FastDownloader APK #${{ github.run_number }}
+          files: project/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
