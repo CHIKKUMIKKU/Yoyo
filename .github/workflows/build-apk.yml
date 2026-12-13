@@ -12,8 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o FastDownloader-Android-Repo.zip -d project
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
@@ -22,9 +20,24 @@ jobs:
         with:
           gradle-version: '8.4'
       - name: Build Debug APK
-        run: cd project && gradle assembleDebug
+        run: |
+          if [ -f FastDownloader-Android-Repo.zip ]; then
+            unzip -o FastDownloader-Android-Repo.zip -d project
+            cd project && gradle assembleDebug
+          else
+            gradle assembleDebug
+          fi
+      - name: Collect APKs
+        run: |
+          mkdir -p release-apks
+          find . -path "*/build/outputs/apk/debug/*.apk" -exec cp {} release-apks/ \;
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FastDownloader-APKs
+          path: release-apks/*.apk
+          compression-level: 0
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-v${{ github.run_number }}
-          name: FastDownloader APK #${{ github.run_number }}
-          files: project/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
+          tag_name: build-${{ github.run_number }}
+          name: FastDownloader Build #${{ github.run_number }}
+          files: release-apks/*.apk
